@@ -43,7 +43,7 @@ export const activityApi = Api.injectEndpoints({
 
         return {
           method: "GET",
-          url: `/api/activity/recents?${contextParams.join("&")}`,
+          url: `/api/activities/recents?${contextParams.join("&")}`,
         };
       },
       transformResponse: (response: RecentsResponse) => response?.recents,
