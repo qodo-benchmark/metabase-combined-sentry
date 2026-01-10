@@ -10,7 +10,6 @@ import {
   entityCompatibleQuery,
   undo,
 } from "metabase/lib/entities";
-import * as Urls from "metabase/lib/urls";
 import { DocumentSchema } from "metabase/schema";
 import { color } from "metabase/ui/utils/colors";
 import type {
@@ -114,7 +113,7 @@ export const Documents = createEntity({
           documentApi.endpoints.getDocument.initiate({ id }),
         )) as { data: Document };
 
-        await dispatch(
+        return await dispatch(
           documentApi.endpoints.createDocument.initiate({
             document: data.data.document,
             ...overrides,
@@ -125,7 +124,6 @@ export const Documents = createEntity({
 
   objectSelectors: {
     getName: (document: Document) => document && document.name,
-    getUrl: (document: Document) => document && Urls.document(document),
     getColor: () => color("brand"),
   },
 });

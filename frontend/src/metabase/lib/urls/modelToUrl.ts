@@ -49,7 +49,7 @@ export function modelToUrl(item: UrlableModel): string {
     case "dashboard":
       return dashboard(item);
     case "table":
-      if (databaseId != null) {
+      if (databaseId) {
         return tableRowsQuery(databaseId, item.id);
       }
       return NOT_FOUND_URL;

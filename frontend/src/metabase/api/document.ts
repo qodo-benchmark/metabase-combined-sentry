@@ -99,6 +99,13 @@ export const documentApi = Api.injectEndpoints({
             ]
           : [],
     }),
+    duplicateDocument: builder.mutation<Document, Pick<Document, "id">>({
+      query: ({ id }) => ({
+        method: "POST",
+        url: `/api/document/${id}/duplicate`,
+      }),
+      invalidatesTags: (_, error) => (error ? [] : [listTag("document")]),
+    }),
   }),
 });
 
@@ -109,4 +116,5 @@ export const {
   useListPublicDocumentsQuery,
   useCreateDocumentPublicLinkMutation,
   useDeleteDocumentPublicLinkMutation,
+  useDuplicateDocumentMutation,
 } = documentApi;
