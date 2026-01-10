@@ -243,6 +243,10 @@ These are the tags currently in use:
 - `@external` - tests that require an external docker container to run
 - `@actions` - tests that use metabase actions and mutate data in a data source
 
+## Environment Variables
+
+The GitHub Actions workflows for e2e testing use centralized environment variable configuration. Common variables like `DISPLAY`, `TERM`, and `TZ` are now defined at the workflow level rather than in individual jobs. The `CI` environment variable is automatically provided by GitHub Actions and replaces the custom `CYPRESS_CI` variable.
+
 ## How to stress-test a flake fix?
 
 Fixing a flaky test locally doesn't mean the fix works in GitHub's CI environment. The only way to be sure the fix works is to stress-test it in CI. That's what `.github/workflows/e2e-stress-test-flake-fix.yml` is made for. It allows you to quickly test the fix in your branch without waiting for the full build to complete.
